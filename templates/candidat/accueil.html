@@ -1,0 +1,124 @@
+{% extends 'candidat/base.html' %}
+{% load static %}
+
+{% block title %}Accueil — {{ candidat.nom_complet|default:"Candidat" }}{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════
+     HERO - PRÉSENTATION DU CANDIDAT
+═══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-decor"></div>
+
+  <div class="hero-inner">
+
+    <!-- PHOTO (GAUCHE) -->
+    <div class="hero-photo" data-animate="fadeLeft">
+      <div class="photo-frame">
+        {% if candidat and candidat.photo %}
+          <img src="{{ candidat.photo.url }}" alt="Photo de {{ candidat.nom_complet }}" class="candidate-photo">
+        {% else %}
+          <div class="photo-placeholder">
+            <div class="placeholder-icon">👤</div>
+            <span>Photo du candidat</span>
+            <small>À ajouter via l'admin</small>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- BIOGRAPHIE (DROITE) -->
+    <div class="hero-bio" data-animate="fadeRight">
+      {% if candidat %}
+        <h1 class="candidate-name">{{ candidat.prenom }}<br><strong>{{ candidat.nom }}</strong></h1>
+        <span class="badge">Candidat Officiel 2026</span>
+        <p class="candidate-title">{{ candidat.titre }}</p>
+
+        {% if candidat.slogan %}
+        <blockquote class="slogan">"{{ candidat.slogan }}"</blockquote>
+        {% endif %}
+
+        <div class="divider-gold"></div>
+
+        <div class="bio-text">{{ candidat.biographie|linebreaksbr }}</div>
+
+        {% if candidat.vision %}
+        <div class="vision-box">
+          <span class="vision-label">🎯 Vision & Engagements</span>
+          <p>{{ candidat.vision }}</p>
+        </div>
+        {% endif %}
+
+      {% else %}
+        <h1 class="candidate-name">Votre<br><strong>Candidat</strong></h1>
+        <span class="badge">Candidat Officiel 2026</span>
+        <p class="candidate-title">Ajoutez le candidat depuis l'administration</p>
+        <div class="divider-gold"></div>
+        <p class="bio-text">Connectez-vous à <a href="/admin">/admin</a> pour ajouter les informations du candidat.</p>
+      {% endif %}
+
+      <!-- BOUTON PROGRAMME ÉLECTORAL -->
+      <div class="hero-cta">
+        <a href="{% url 'programme' %}" class="btn-programme">
+          <span class="btn-icon">📋</span>
+          Voir le Programme Électoral
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="{% url 'contact' %}" class="btn-secondary">Nous contacter</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION OBJECTIFS (BANDE EN BAS DU HERO)
+═══════════════════════════════════════════ -->
+<section class="objectifs-strip">
+  <div class="strip-inner">
+    <div class="strip-item">✅ Se faire connaître</div>
+    <div class="strip-sep">|</div>
+    <div class="strip-item">✅ Gagner la confiance des jeunes</div>
+    <div class="strip-sep">|</div>
+    <div class="strip-item">➡️ Motiver à soutenir la campagne</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     APERÇU DU PROGRAMME (CARDS)
+═══════════════════════════════════════════ -->
+<section class="programme-preview">
+  <div class="section-header">
+    <h2>Programme Électoral</h2>
+    <p>Les grands axes de notre engagement pour vous</p>
+  </div>
+  <div class="preview-grid">
+    <div class="preview-card blue">
+      <div class="card-icon">🎓</div>
+      <h3>Éducation</h3>
+      <p>Accès à une éducation de qualité pour tous les jeunes.</p>
+    </div>
+    <div class="preview-card orange">
+      <div class="card-icon">💼</div>
+      <h3>Emploi</h3>
+      <p>Création d'opportunités économiques durables.</p>
+    </div>
+    <div class="preview-card green">
+      <div class="card-icon">⚽</div>
+      <h3>Sports & Culture</h3>
+      <p>Développer les infrastructures sportives et culturelles.</p>
+    </div>
+    <div class="preview-card purple">
+      <div class="card-icon">🤝</div>
+      <h3>Solidarité</h3>
+      <p>Soutien aux populations vulnérables et défavorisées.</p>
+    </div>
+  </div>
+  <div class="section-cta">
+    <a href="{% url 'programme' %}" class="btn-programme">Voir tout le programme →</a>
+  </div>
+</section>
+
+{% endblock %}

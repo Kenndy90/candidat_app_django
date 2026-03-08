@@ -1,0 +1,92 @@
+{% extends 'candidat/base.html' %}
+{% load static %}
+
+{% block title %}Contact — {{ candidat.nom_complet|default:"Candidat" }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <span class="badge">Rejoignez-nous</span>
+    <h1>Nous <strong>Contacter</strong></h1>
+    <p>Partagez vos idées, posez vos questions, soutenez la campagne</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container contact-grid">
+
+    <!-- FORMULAIRE -->
+    <div class="contact-form-wrapper" data-animate="fadeLeft">
+      <h2>Envoyez-nous un message</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+          <div class="field-error">{{ field.errors.0 }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-programme">
+          📨 Envoyer le message
+        </button>
+      </form>
+    </div>
+
+    <!-- INFOS CONTACT -->
+    <div class="contact-info" data-animate="fadeRight">
+      <h2>Coordonnées</h2>
+
+      {% if candidat %}
+        {% if candidat.email %}
+        <div class="info-item">
+          <span class="info-icon">📧</span>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:{{ candidat.email }}">{{ candidat.email }}</a>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if candidat.telephone %}
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <strong>Téléphone</strong>
+            <span>{{ candidat.telephone }}</span>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if candidat.facebook or candidat.twitter or candidat.instagram %}
+        <div class="info-item">
+          <span class="info-icon">🌐</span>
+          <div>
+            <strong>Réseaux sociaux</strong>
+            <div class="social-links">
+              {% if candidat.facebook %}<a href="{{ candidat.facebook }}" target="_blank">Facebook</a>{% endif %}
+              {% if candidat.twitter %}<a href="{{ candidat.twitter }}" target="_blank">Twitter</a>{% endif %}
+              {% if candidat.instagram %}<a href="{{ candidat.instagram }}" target="_blank">Instagram</a>{% endif %}
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      {% else %}
+        <p>Ajoutez les coordonnées depuis <a href="/admin">l'administration</a>.</p>
+      {% endif %}
+
+      <div class="support-box">
+        <h3>💪 Soutenez la campagne</h3>
+        <p>Votre soutien est précieux. Partagez notre programme autour de vous et mobilisez vos proches !</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

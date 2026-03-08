@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Campagne Électorale{% endblock %}</title>
+  {% load static %}
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'candidat/css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- HEADER / NAVIGATION -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🗳️</span>
+      <span class="logo-text">Campagne 2026</span>
+    </div>
+    <nav class="main-nav">
+      <a href="{% url 'accueil' %}" class="{% if page_active == 'accueil' %}active{% endif %}">Accueil</a>
+      <a href="{% url 'programme' %}" class="{% if page_active == 'programme' %}active{% endif %}">Programme</a>
+      <a href="{% url 'galerie' %}" class="{% if page_active == 'galerie' %}active{% endif %}">Galerie</a>
+      <a href="{% url 'contact' %}" class="{% if page_active == 'contact' %}active{% endif %}">Contact</a>
+    </nav>
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- MESSAGES DJANGO (succès, erreurs) -->
+{% if messages %}
+<div class="messages-container">
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- CONTENU PRINCIPAL -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      {% if candidat %}
+        <strong>{{ candidat.nom_complet }}</strong><br>
+        <span>{{ candidat.titre }}</span>
+      {% else %}
+        <strong>Campagne Électorale 2026</strong>
+      {% endif %}
+    </div>
+    <nav class="footer-nav">
+      <a href="{% url 'accueil' %}">Accueil</a>
+      <a href="{% url 'programme' %}">Programme</a>
+      <a href="{% url 'galerie' %}">Galerie</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+    {% if candidat %}
+    <div class="footer-social">
+      {% if candidat.facebook %}<a href="{{ candidat.facebook }}" target="_blank">Facebook</a>{% endif %}
+      {% if candidat.twitter %}<a href="{{ candidat.twitter }}" target="_blank">Twitter</a>{% endif %}
+      {% if candidat.instagram %}<a href="{{ candidat.instagram }}" target="_blank">Instagram</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 — Tous droits réservés
+  </div>
+</footer>
+
+<script src="{% static 'candidat/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

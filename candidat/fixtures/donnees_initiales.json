@@ -1,0 +1,114 @@
+[
+  {
+    "model": "candidat.candidat",
+    "pk": 1,
+    "fields": {
+      "nom": "KOUASSI",
+      "prenom": "Jean-Baptiste",
+      "slogan": "Ensemble, bâtissons un avenir meilleur pour notre communauté",
+      "titre": "Candidat à l'élection — Circonscription d'Abidjan",
+      "biographie": "Né à Abidjan en 1978, Jean-Baptiste KOUASSI est diplômé en droit public et en sciences politiques de l'Université Félix Houphouët-Boigny. Fort de plus de 15 ans d'expérience dans l'administration locale, il a œuvré sans relâche pour améliorer les conditions de vie des populations défavorisées.\n\nAncien conseiller municipal et président d'une association de jeunesse reconnue, il incarne une nouvelle génération de leaders ancrés dans les réalités du terrain, porteurs d'espoir et d'action concrète pour tous les citoyens.",
+      "vision": "Ma vision est celle d'une circonscription prospère où chaque citoyen, quel que soit son milieu, a accès à l'éducation, à l'emploi et à la santé. Je m'engage à être la voix du peuple à l'Assemblée.",
+      "photo": "",
+      "email": "contact@kampagne2026.ci",
+      "telephone": "+225 07 00 00 00 00",
+      "facebook": "",
+      "twitter": "",
+      "instagram": "",
+      "actif": true
+    }
+  },
+  {
+    "model": "candidat.secteurprogramme",
+    "pk": 1,
+    "fields": {
+      "titre": "Éducation",
+      "icone": "education",
+      "couleur": "blue",
+      "description": "Garantir l'accès à une éducation de qualité pour tous les jeunes sans exception.",
+      "ordre": 1,
+      "actif": true
+    }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 1,
+    "fields": { "secteur": 1, "texte": "Construction de nouvelles écoles et réhabilitation des existantes", "ordre": 1 }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 2,
+    "fields": { "secteur": 1, "texte": "Fourniture gratuite de matériel scolaire pour les familles démunies", "ordre": 2 }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 3,
+    "fields": { "secteur": 1, "texte": "Programme de bourses pour les étudiants méritants", "ordre": 3 }
+  },
+  {
+    "model": "candidat.secteurprogramme",
+    "pk": 2,
+    "fields": {
+      "titre": "Emploi",
+      "icone": "emploi",
+      "couleur": "orange",
+      "description": "Stimuler la création d'emplois durables pour les jeunes et les femmes.",
+      "ordre": 2,
+      "actif": true
+    }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 4,
+    "fields": { "secteur": 2, "texte": "Financement de 500 micro-entreprises locales", "ordre": 1 }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 5,
+    "fields": { "secteur": 2, "texte": "Centre de formation professionnelle et d'insertion", "ordre": 2 }
+  },
+  {
+    "model": "candidat.secteurprogramme",
+    "pk": 3,
+    "fields": {
+      "titre": "Sports & Culture",
+      "icone": "sport",
+      "couleur": "green",
+      "description": "Développer les infrastructures sportives et promouvoir la culture locale.",
+      "ordre": 3,
+      "actif": true
+    }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 6,
+    "fields": { "secteur": 3, "texte": "Réhabilitation des terrains et salles de sport", "ordre": 1 }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 7,
+    "fields": { "secteur": 3, "texte": "Organisation de festivals culturels annuels", "ordre": 2 }
+  },
+  {
+    "model": "candidat.secteurprogramme",
+    "pk": 4,
+    "fields": {
+      "titre": "Solidarité",
+      "icone": "solidarite",
+      "couleur": "purple",
+      "description": "Protéger les personnes vulnérables et renforcer la cohésion sociale.",
+      "ordre": 4,
+      "actif": true
+    }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 8,
+    "fields": { "secteur": 4, "texte": "Programme d'aide alimentaire pour les familles en difficulté", "ordre": 1 }
+  },
+  {
+    "model": "candidat.engagementprogramme",
+    "pk": 9,
+    "fields": { "secteur": 4, "texte": "Centre d'accueil pour les femmes victimes de violence", "ordre": 2 }
+  }
+]

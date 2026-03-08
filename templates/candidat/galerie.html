@@ -1,0 +1,44 @@
+{% extends 'candidat/base.html' %}
+{% load static %}
+
+{% block title %}Galerie — {{ candidat.nom_complet|default:"Candidat" }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <span class="badge">En images</span>
+    <h1>Galerie <strong>Photos</strong></h1>
+    <p>{{ candidat.nom_complet|default:"Le candidat" }} en action sur le terrain</p>
+  </div>
+</section>
+
+<section class="galerie-section">
+  <div class="container">
+    {% if photos %}
+      <div class="galerie-grid">
+        {% for photo in photos %}
+        <div class="galerie-item" data-animate="fadeUp">
+          <img src="{{ photo.image.url }}" alt="{{ photo.titre }}" loading="lazy">
+          <div class="galerie-overlay">
+            <span>{{ photo.titre }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">🖼️</div>
+        <h3>Galerie en construction</h3>
+        <p>Les photos seront ajoutées prochainement.<br>
+           Ajoutez des photos depuis <a href="/admin">l'administration</a>.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<div class="back-section">
+  <a href="{% url 'accueil' %}" class="btn-secondary">← Retour à l'accueil</a>
+</div>
+
+{% endblock %}

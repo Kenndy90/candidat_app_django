@@ -1,0 +1,148 @@
+{% extends 'candidat/base.html' %}
+{% load static %}
+
+{% block title %}Programme Électoral — {{ candidat.nom_complet|default:"Candidat" }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero programme-hero">
+  <div class="page-hero-inner">
+    <span class="badge">Notre Vision</span>
+    <h1>Programme <strong>Électoral</strong></h1>
+    <p>Nos engagements concrets pour améliorer votre quotidien</p>
+  </div>
+</section>
+
+<section class="programme-section">
+  <div class="container">
+
+    {% if secteurs %}
+      <div class="programme-grid">
+        {% for secteur in secteurs %}
+        <div class="programme-card {{ secteur.couleur }}" data-animate="fadeUp">
+          <div class="prog-card-header">
+            <div class="prog-icon">
+              {% if secteur.icone == 'education' %}🎓
+              {% elif secteur.icone == 'emploi' %}💼
+              {% elif secteur.icone == 'sport' %}⚽
+              {% elif secteur.icone == 'solidarite' %}🤝
+              {% elif secteur.icone == 'sante' %}🏥
+              {% elif secteur.icone == 'securite' %}🛡️
+              {% elif secteur.icone == 'infrastructure' %}🏗️
+              {% else %}🌱{% endif %}
+            </div>
+            <h2>{{ secteur.titre }}</h2>
+            <span class="check-badge">✓</span>
+          </div>
+          <p class="prog-description">{{ secteur.description }}</p>
+          {% if secteur.engagements.all %}
+          <ul class="engagements-list">
+            {% for eng in secteur.engagements.all %}
+            <li>{{ eng.texte }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <!-- CONTENU PAR DÉFAUT SI PAS DE DONNÉES EN BD -->
+      <div class="programme-grid">
+
+        <div class="programme-card blue" data-animate="fadeUp">
+          <div class="prog-card-header">
+            <div class="prog-icon">🎓</div>
+            <h2>Éducation</h2>
+            <span class="check-badge">✓</span>
+          </div>
+          <p class="prog-description">Garantir l'accès à une éducation de qualité pour tous les jeunes sans exception.</p>
+          <ul class="engagements-list">
+            <li>Construction de nouvelles écoles et réhabilitation des existantes</li>
+            <li>Fourniture gratuite de matériel scolaire pour les familles démunies</li>
+            <li>Programme de bourses pour les étudiants méritants</li>
+          </ul>
+        </div>
+
+        <div class="programme-card orange" data-animate="fadeUp">
+          <div class="prog-card-header">
+            <div class="prog-icon">💼</div>
+            <h2>Emploi</h2>
+            <span class="check-badge">✓</span>
+          </div>
+          <p class="prog-description">Stimuler la création d'emplois durables pour les jeunes et les femmes.</p>
+          <ul class="engagements-list">
+            <li>Financement de 500 micro-entreprises locales</li>
+            <li>Centre de formation professionnelle et d'insertion</li>
+            <li>Partenariats avec les entreprises pour les stages</li>
+          </ul>
+        </div>
+
+        <div class="programme-card green" data-animate="fadeUp">
+          <div class="prog-card-header">
+            <div class="prog-icon">⚽</div>
+            <h2>Sports & Culture</h2>
+            <span class="check-badge">✓</span>
+          </div>
+          <p class="prog-description">Développer les infrastructures sportives et promouvoir la culture locale.</p>
+          <ul class="engagements-list">
+            <li>Réhabilitation des terrains et salles de sport</li>
+            <li>Organisation de festivals culturels annuels</li>
+            <li>Soutien aux artistes et sportifs locaux</li>
+          </ul>
+        </div>
+
+        <div class="programme-card purple" data-animate="fadeUp">
+          <div class="prog-card-header">
+            <div class="prog-icon">🤝</div>
+            <h2>Solidarité</h2>
+            <span class="check-badge">✓</span>
+          </div>
+          <p class="prog-description">Protéger les personnes vulnérables et renforcer la cohésion sociale.</p>
+          <ul class="engagements-list">
+            <li>Programme d'aide alimentaire pour les familles en difficulté</li>
+            <li>Maison de retraite et soutien aux personnes âgées</li>
+            <li>Centre d'accueil pour les femmes victimes de violence</li>
+          </ul>
+        </div>
+
+        <div class="programme-card teal" data-animate="fadeUp">
+          <div class="prog-card-header">
+            <div class="prog-icon">🌱</div>
+            <h2>Développement</h2>
+            <span class="check-badge">✓</span>
+          </div>
+          <p class="prog-description">Bâtir les fondations d'un développement durable et équitable.</p>
+          <ul class="engagements-list">
+            <li>Accès à l'eau potable dans tous les quartiers</li>
+            <li>Électrification des zones non desservies</li>
+            <li>Amélioration du réseau routier local</li>
+          </ul>
+        </div>
+
+        <div class="programme-card red" data-animate="fadeUp">
+          <div class="prog-card-header">
+            <div class="prog-icon">🏥</div>
+            <h2>Santé</h2>
+            <span class="check-badge">✓</span>
+          </div>
+          <p class="prog-description">Assurer un accès aux soins de qualité pour tous les citoyens.</p>
+          <ul class="engagements-list">
+            <li>Construction d'un centre de santé communautaire</li>
+            <li>Campagnes de vaccination et sensibilisation</li>
+            <li>Subvention des médicaments essentiels</li>
+          </ul>
+        </div>
+
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- RETOUR ACCUEIL -->
+<div class="back-section">
+  <a href="{% url 'accueil' %}" class="btn-secondary">← Retour à l'accueil</a>
+</div>
+
+{% endblock %}
